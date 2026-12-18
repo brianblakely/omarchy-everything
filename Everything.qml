@@ -5,6 +5,7 @@ import QtQuick.Controls
 import QtQuick.Effects
 import Quickshell
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "EverythingModel.js" as Model
 
@@ -33,7 +34,7 @@ Panel {
     sectionLabel: "Ghostty panes (opens command palette)",
     icon: Model.kindIcon("terminal-pane")
   }])
-  readonly property color foreground: root.bar ? root.bar.foreground : Color.foreground
+  readonly property color foreground: root.bar ? root.bar.foreground : Commons.Color.foreground
   readonly property color dimForeground: Qt.darker(foreground, 1.55)
   readonly property real rowHeight: Style.font.body * 1.5
   readonly property int sectionHeight: Style.space(24)
@@ -659,7 +660,7 @@ Panel {
       color: "transparent"
       radius: Style.cornerRadius
       border.width: Math.max(1, Style.normalBorderWidth)
-      border.color: Color.accent
+      border.color: Commons.Color.accent
     }
   }
 
@@ -793,7 +794,7 @@ Panel {
             anchors.bottomMargin: Style.space(1)
             radius: Style.cornerRadius
             color: sectionHeading.highlighted
-              ? Style.focusFillFor(root.foreground, Color.accent)
+              ? Style.focusFillFor(root.foreground, Commons.Color.accent)
               : "transparent"
           }
 
@@ -844,8 +845,8 @@ Panel {
           policy: ScrollBar.AsNeeded
           leftPadding: Style.space(4)
           rightPadding: 0
-          palette.mid: Color.accent
-          palette.dark: Color.accent
+          palette.mid: Commons.Color.accent
+          palette.dark: Commons.Color.accent
         }
 
         delegate: Item {
@@ -886,7 +887,7 @@ Panel {
             anchors.bottomMargin: Style.space(1)
             radius: Style.cornerRadius
             color: row.highlighted
-              ? Style.focusFillFor(root.foreground, Color.accent)
+              ? Style.focusFillFor(root.foreground, Commons.Color.accent)
               : "transparent"
           }
 
@@ -1024,8 +1025,8 @@ Panel {
           policy: ScrollBar.AsNeeded
           leftPadding: Style.space(4)
           rightPadding: 0
-          palette.mid: Color.accent
-          palette.dark: Color.accent
+          palette.mid: Commons.Color.accent
+          palette.dark: Commons.Color.accent
         }
 
         delegate: Item {
@@ -1064,7 +1065,7 @@ Panel {
             anchors.bottomMargin: Style.space(1)
             radius: Style.cornerRadius
             color: groupRow.highlighted
-              ? Style.focusFillFor(root.foreground, Color.accent)
+              ? Style.focusFillFor(root.foreground, Commons.Color.accent)
               : "transparent"
           }
 
@@ -1075,7 +1076,7 @@ Panel {
             anchors.verticalCenter: parent.verticalCenter
             width: Style.space(24)
             text: groupRow.checked ? "\uf14a" : "\uf0c8"
-            color: groupRow.checked ? Color.accent : root.dimForeground
+            color: groupRow.checked ? Commons.Color.accent : root.dimForeground
             font.family: Style.font.family
             font.pixelSize: Style.font.body
             horizontalAlignment: Text.AlignHCenter
