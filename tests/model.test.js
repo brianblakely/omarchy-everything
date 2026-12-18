@@ -537,7 +537,7 @@ const scrollBarHandler = qml.slice(qml.indexOf("ScrollBar.vertical"),
   qml.indexOf("delegate: Item", qml.indexOf("ScrollBar.vertical")))
 assert.match(scrollBarHandler, /leftPadding:\s*Style\.space\(4\)[\s\S]*rightPadding:\s*0/,
   "the native scrollbar nub is shifted toward the panel edge")
-assert.match(scrollBarHandler, /palette\.mid:\s*Color\.accent[\s\S]*palette\.dark:\s*Color\.accent/,
+assert.match(scrollBarHandler, /palette\.mid:\s*Commons\.Color\.accent[\s\S]*palette\.dark:\s*Commons\.Color\.accent/,
   "the native scrollbar nub uses the theme accent")
 assert.doesNotMatch(scrollBarHandler, /contentItem:|background:/,
   "scrollbar placement and color do not replace the native control")
